@@ -29,11 +29,31 @@ A simple bash script reads the ".out" pipe until the "fedora login:" string is f
 
 ## Execution time
 
+User, system and real time, reported by `/usr/bin/time -v`.
+
+### Elapsed (wall clock) time
+
 |  Guest  |      PPC64     |     x86_64     |
 |---------|----------------|----------------|
 | PPC64   |  194.72 ± 7.28 |  162.75 ± 8.75 |
 | aarch64 |  501.89 ± 9.98 | 586.08 ± 10.55 |
 | s390x   | 294.10 ± 21.62 | 223.71 ± 85.30 |
+
+### User time
+
+|  Guest  |      PPC64     |     x86_64     |
+|---------|----------------|----------------|
+| PPC64   |  233.98 ± 7.63 | 191.91 ± 11.55 |
+| aarch64 | 690.05 ± 14.60 | 846.87 ± 18.12 |
+| s390x   | 268.96 ± 14.10 | 280.97 ± 90.82 |
+
+### System time
+
+|  Guest  |     PPC64    |    x86_64   |
+|---------|--------------|-------------|
+| PPC64   |  4.57 ± 0.27 | 3.20 ± 1.52 |
+| aarch64 | 11.86 ± 0.44 | 9.64 ± 6.93 |
+| s390x   |  3.64 ± 1.23 | 4.30 ± 3.32 |
 
 ## Flame graphs
 
@@ -54,12 +74,32 @@ The original Fedora Cloud image is modified to disable Cloud-Init, create an unl
 
 ## Execution time
 
+User, system and real time, reported by `/usr/bin/time -v` on Linux or `/usr/bin/time -l` on MacOS.
+
+### Elapsed (wall clock) time
+
 |  Guest  |      PPC64      |     x86_64      |     aarch64    |
 |---------|-----------------|-----------------|----------------|
 | PPC64   |  429.82 ± 11.57 |   352.34 ± 8.51 | 180.78 ± 42.02 |
 | aarch64 | 1029.78 ± 46.01 | 1207.98 ± 80.49 |  487.50 ± 7.54 |
 | s390x   |  589.97 ± 86.67 |  411.83 ± 41.88 | 221.86 ± 79.85 |
- 
+
+### User time
+
+|  Guest  |       PPC64      |      x86_64      |     aarch64    |
+|---------|------------------|------------------|----------------|
+| PPC64   |  572.19 ± 13.18  |   469.71 ± 10.46 | 217.43 ± 36.30 |
+| aarch64 | 1496.23 ± 103.24 | 1856.03 ± 173.53 | 683.98 ± 10.57 |
+| s390x   |  578.65 ± 85.98  |   554.00 ± 58.31 | 196.65 ± 51.86 |
+
+### System time
+
+|  Guest  |     PPC64    |    x86_64     |   aarch64   |
+|---------|--------------|---------------|-------------|
+| PPC64   |  9.39 ± 0.44 |   6.44 ± 2.68 | 0.99 ± 0.10 |
+| aarch64 | 25.00 ± 1.29 | 22.11 ± 11.44 | 3.31 ± 2.23 |
+| s390x   |  7.31 ± 0.97 |   6.81 ± 3.10 | 1.03 ± 0.43 |
+
 ## Flame graphs
 
 More about flame graphs: https://github.com/brendangregg/FlameGraph
