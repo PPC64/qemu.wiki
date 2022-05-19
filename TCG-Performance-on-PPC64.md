@@ -57,6 +57,7 @@ User, system and real time, reported by `/usr/bin/time -v`.
 
 ## Flame graphs
 
+Captured with `perf` at 251 Hz.
 More about flame graphs: https://github.com/brendangregg/FlameGraph
 
 > Click a box to zoom the Flame Graph to this stack frame only. To search and highlight all stack frames matching a regular expression, click the search button in the upper right corner or press Ctrl-F.
@@ -102,6 +103,7 @@ User, system and real time, reported by `/usr/bin/time -v` on Linux or `/usr/bin
 
 ## Flame graphs
 
+Captured with `perf` at 251 Hz.
 More about flame graphs: https://github.com/brendangregg/FlameGraph
 
 > Click a box to zoom the Flame Graph to this stack frame only. To search and highlight all stack frames matching a regular expression, click the search button in the upper right corner or press Ctrl-F.
